@@ -1,4 +1,5 @@
 <p align="center">
+  <img src="https://img.shields.io/badge/version-1.0.1-7C3AED?style=for-the-badge" alt="Version 1.0.1"/>
   <img src="https://img.shields.io/badge/node-%3E%3D18-3C873A?style=for-the-badge&logo=node.js&logoColor=white" alt="Node >= 18"/>
   <img src="https://img.shields.io/badge/tests-71_passing-10B981?style=for-the-badge" alt="71 tests passing"/>
   <img src="https://img.shields.io/badge/dependencies-zero-6B7280?style=for-the-badge" alt="Zero dependencies"/>
@@ -14,6 +15,10 @@
   <br/><br/>
   Deterministic Node.js scripts do the checking; you (or your AI agent) do the writing.
   No script ever calls an LLM.
+</p>
+
+<p align="center">
+  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 ---
@@ -212,6 +217,27 @@ npm test
 71 tests, `node:test` + `node:assert/strict`, zero dependencies. Every
 `scripts/lib/*.mjs` module is unit tested; `check-*.mjs` gates are tested
 against their pure `run*Checks()` functions.
+
+---
+
+## 🔀 Versioning & Releases
+
+Adapted from [`paper-research-skill`](https://github.com/Geek96/paper-research-skill)'s
+convention. `MAJOR.MINOR.PATCH`, stored in `package.json`'s `"version"`
+field — the single source of truth.
+
+| Component | Rule |
+|-----------|------|
+| **PATCH** | +1 on every commit that changes scripts, style guides, docs, or the example deck |
+| **MINOR** | Auto-carry when PATCH reaches **10** (PATCH resets to 0) |
+| **MAJOR** | Only on an explicit breaking-change decision |
+
+Skip the bump for: `.gitignore`, `LICENSE`, and pure comment/whitespace
+changes with no behavior change.
+
+`CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+grouped under `Added` / `Changed` / `Fixed` / `Removed`. A `git tag` +
+GitHub Release is cut on every MINOR carry, not on every patch.
 
 ---
 
