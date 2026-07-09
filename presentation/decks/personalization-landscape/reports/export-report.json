@@ -1,0 +1,22 @@
+{
+  "gate": "export",
+  "passed": true,
+  "results": [
+    {
+      "format": "pptx",
+      "ok": true,
+      "exitCode": 0,
+      "outputFile": "personalization-landscape.pptx",
+      "stderrTail": "(node:28596) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "format": "pdf",
+      "ok": true,
+      "exitCode": 0,
+      "outputFile": "personalization-landscape.pdf",
+      "stderrTail": "(node:28703) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ],
+  "errorMessage": null,
+  "checkedAt": "2026-07-09T06:07:45.831Z"
+}

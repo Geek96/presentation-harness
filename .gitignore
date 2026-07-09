@@ -1,0 +1,7 @@
+node_modules/
+.slidev/
+dist/
+*.log
+presentation/pptx/*.pptx
+presentation/pdf/*.pdf
+presentation/temp/*

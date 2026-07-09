@@ -1,0 +1,19 @@
+{
+  "name": "presentation-harness",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "create-deck": "node scripts/create-deck.mjs",
+    "plan-deck": "node scripts/plan-deck.mjs",
+    "check-structure": "node scripts/check-structure.mjs",
+    "check-assets": "node scripts/check-assets.mjs",
+    "check-aesthetics": "node scripts/check-aesthetics.mjs",
+    "export-deck": "node scripts/export-deck.mjs",
+    "organize-output": "node scripts/organize-output.mjs",
+    "run-harness": "node scripts/run-harness.mjs"
+  }
+}
