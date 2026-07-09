@@ -1,54 +1,44 @@
 # Source
 
-Condensed from `personalization-landscape-2025-2026.md` (LLM 个性化研究全景：
-方法、记忆与评测, 2025-2026), a synthesis covering 7 method papers and 22
-benchmarks.
+节选自 `personalization-landscape-2025-2026.md`（LLM 个性化研究全景：方法、
+记忆与评测，2025-2026），覆盖 7 篇方法论文和 22 个 benchmark 的综述。
 
-## Method Landscape (4 routes)
+## 方法路线全景（4 条路线）
 
-- **参数适应 (parameter adaptation):** FST slow weights, OneMall — durable but slow/expensive
-- **上下文适应 (context adaptation):** FST fast weights, LLMGreenRec, RLM — fast but window-limited
-- **解码时适应 (decode-time adaptation):** PAD — zero-shot generalization, 2-3x decode latency + 17GB memory, assumes linear preferences
-- **画像驱动 (profile-driven):** PersonalAgent — interpretable, capped by a ~300-schema ceiling
+- **参数适应：** FST slow weights、OneMall —— 持久但慢、成本高
+- **上下文适应：** FST fast weights、LLMGreenRec、RLM —— 快但受上下文窗口限制
+- **解码时适应：** PAD —— 零样本泛化，2-3 倍解码延迟 + 17GB 内存，假设线性偏好
+- **画像驱动：** PersonalAgent —— 可解释，但受限于约 300 个 schema 的天花板
 
-FST is the only method that runs both parameter and context adaptation
-together (fast-slow co-evolution).
+FST 是唯一同时跑参数适应和上下文适应两条路线的方法（fast-slow 双通道共同演化）。
 
-## Cross-Paper Findings
+## 跨论文发现
 
-- **F1 — Memory saturation is a systemic bottleneck.** MedMemoryBench
-  formalizes it; WorldMemArena shows all systems update only 55-59% of
-  stale entries (mostly append-only); Mem-Gallery shows high recall does
-  not guarantee precision (MuRAG K=10: recall 0.86, precision 0.22).
-- **F2 — Implicit preference extraction is unsolved.** AlpsBench's best
-  model gets only 51.67% F1 on implicit signals; KnowU-Bench finds 93.8%
-  of personalization failures come from preference *acquisition*, not
-  execution.
-- **F3 — Long context is not long memory.** RealPref: accuracy drops
-  monotonically from 2K to 247K tokens, no exceptions. MemLens: same
-  monotonic drop from 32K to 256K. EverMemBench: 97.65% single-hop vs.
-  26.51% multi-hop accuracy. Oracle-evidence experiments show reasoning is
-  fine — the bottleneck is retrieval.
+- **F1 —— 记忆饱和是系统性瓶颈。** MedMemoryBench 首次形式化这一现象；
+  WorldMemArena 显示所有系统的过时条目更新率仅 55-59%（几乎全是追加）；
+  Mem-Gallery 显示高召回不代表高精度（MuRAG K=10：recall 0.86，precision 0.22）。
+- **F2 —— 隐式偏好提取仍未解决。** AlpsBench 最强模型隐式信号 F1 仅 51.67%；
+  KnowU-Bench 发现 93.8% 的个性化失败来自偏好*获取*，而不是执行。
+- **F3 —— 长上下文不等于长记忆。** RealPref：准确率从 2K 到 247K token
+  单调下降，无一例外。MemLens：32K 到 256K 同样单调下降。EverMemBench：
+  单跳 97.65% vs. 多跳 26.51%。Oracle 证据实验表明推理能力没问题——
+  瓶颈在检索。
 
-## Tensions
+## 张力
 
-- **T1 — Does memory even help?** PERMA: memory reaches 90%+ performance
-  using 1% of the tokens (709 vs. 34,079). WorldMemArena: DeepSeek V4 used
-  standalone beats every memory system tested. Reconciliation: RealPref's
-  ~142K-token crossover point — below it, long context wins; above it,
-  memory systems become worthwhile, but saturation (F1) then caps their
-  ceiling.
-- **T3 — Is noise the enemy?** Conventional wisdom says noise hurts. PERMA
-  found the opposite: within-session noise improved performance
-  (0.811 → 0.853) because contrast sharpens the preference signal.
+- **T1 —— 记忆系统到底有没有用？** PERMA：记忆用 1% 的 token（709 vs.
+  34,079）达到 90%+ 的性能。WorldMemArena：独立使用的 DeepSeek V4 超过
+  了所有被测试的记忆系统。调和：RealPref 的约 14.2 万 token 交叉点——
+  低于它长上下文更优；高于它记忆系统才值得，但饱和现象（F1）又限制了
+  记忆系统的上限。
+- **T3 —— 噪声是敌人吗？** 常识认为噪声会降低性能。PERMA 发现相反的结果：
+  会话内噪声反而提升了性能（0.811 → 0.853），因为对比使偏好信号更清晰。
 
-## Implications for Our Work
+## 对我们工作的启示
 
-1. Never cite another paper's LoCoMo-style numbers directly in a comparison
-   table — protocol differences (backbone, chunk size, aggregation) make
-   them incomparable; rerun every baseline under one fixed protocol.
-2. State the adversarial-category handling explicitly in the methods
-   section — high scores there can be a "retrieval failure → safe refusal"
-   artifact, not real memory capability.
-3. Graph structure is not a default add-on — only introduce it when the
-   task genuinely needs multi-hop relational integration.
+1. 不要直接引用其他论文的 LoCoMo 类数字做对比——协议差异（backbone、
+   chunk size、聚合方式）使这些数字之间不可比；应在统一协议下重新跑
+   每一个 baseline。
+2. 在方法论章节里显式说明 adversarial 类别的处理方式——这类高分可能是
+   "检索失败 → 保守拒答"的副产品，不代表真实记忆能力。
+3. 图结构不是默认应该加的组件——只有任务真正需要多跳关系整合时才引入。

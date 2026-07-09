@@ -82,3 +82,29 @@ test('warns on a short title when the style guide requires conclusion-style titl
   const result = runStructureChecks(outline, {}, { titleStyle: 'conclusion-style' });
   assert.ok(result.warnings.some((w) => w.includes('s02') && w.includes('title')));
 });
+
+test('warns on a short CJK topic-label title (word-split heuristic does not apply to Chinese)', () => {
+  const outline = {
+    meta: { title: 'T' },
+    slides: [
+      slide({ slide_id: 's01', layout: 'cover', claim: '' }),
+      slide({ slide_id: 's02', layout: 'claim', title: '结果' }),
+      slide({ slide_id: 's03', layout: 'takeaway' }),
+    ],
+  };
+  const result = runStructureChecks(outline, {}, { titleStyle: 'conclusion-style' });
+  assert.ok(result.warnings.some((w) => w.includes('s02') && w.includes('title')));
+});
+
+test('does not warn on a long CJK conclusion-style title', () => {
+  const outline = {
+    meta: { title: 'T' },
+    slides: [
+      slide({ slide_id: 's01', layout: 'cover', claim: '' }),
+      slide({ slide_id: 's02', layout: 'claim', title: '噪声也可能让偏好信号更清晰，而不是掩盖它' }),
+      slide({ slide_id: 's03', layout: 'takeaway', title: '我们在写作中会做的三件不同的事' }),
+    ],
+  };
+  const result = runStructureChecks(outline, {}, { titleStyle: 'conclusion-style' });
+  assert.deepEqual(result.warnings, []);
+});

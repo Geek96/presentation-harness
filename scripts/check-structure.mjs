@@ -4,6 +4,23 @@ import { parseBrief, getTargetSlideCount } from './lib/brief-parser.mjs';
 import { loadStyleGuide } from './lib/style-guide-loader.mjs';
 import { CLAIM_EXEMPT_LAYOUTS, ENDING_LAYOUTS } from './lib/outline-schema.mjs';
 
+const CJK_RE = /[一-鿿぀-ヿ가-힯]/;
+const CJK_CHAR_RE = /[一-鿿]/g;
+const MIN_CJK_TITLE_CHARS = 8;
+const MIN_TITLE_WORDS = 4;
+
+function titleReadsLikeTopicLabel(title) {
+  // Word-count heuristics assume whitespace-separated languages. Chinese
+  // titles have no spaces, so a whitespace split always returns 1 "word"
+  // and would flag every CJK title regardless of length. Count CJK
+  // characters directly instead when the title contains any.
+  if (CJK_RE.test(title)) {
+    const cjkCount = (title.match(CJK_CHAR_RE) || []).length;
+    return cjkCount < MIN_CJK_TITLE_CHARS;
+  }
+  return title.trim().split(/\s+/).length < MIN_TITLE_WORDS;
+}
+
 export function runStructureChecks(outline, briefFields, styleGuide) {
   const errors = [];
   const warnings = [];
@@ -46,8 +63,7 @@ export function runStructureChecks(outline, briefFields, styleGuide) {
   if (styleGuide.titleStyle === 'conclusion-style') {
     for (const slide of slides) {
       if (CLAIM_EXEMPT_LAYOUTS.includes(slide.layout)) continue;
-      const wordCount = slide.title.trim().split(/\s+/).length;
-      if (wordCount < 4) {
+      if (titleReadsLikeTopicLabel(slide.title)) {
         warnings.push(`${slide.slide_id} title "${slide.title}" reads like a topic label, not a conclusion sentence (style guide requires conclusion-style titles)`);
       }
     }

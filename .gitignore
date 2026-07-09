@@ -2,6 +2,7 @@ node_modules/
 .slidev/
 dist/
 *.log
+.DS_Store
 presentation/pptx/*.pptx
 presentation/pdf/*.pdf
 presentation/temp/*
